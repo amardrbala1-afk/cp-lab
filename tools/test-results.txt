@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: actual supplied archive: 32 indices and no repeated season
+ok 1 - actual supplied archive: 32 indices and no repeated season
+  ---
+  duration_ms: 25.024237
+  type: 'test'
+  ...
+# Subtest: weight changes alter real archive ranking
+ok 2 - weight changes alter real archive ranking
+  ---
+  duration_ms: 13.482842
+  type: 'test'
+  ...
+# Subtest: exclude a year and correct window cutoff
+ok 3 - exclude a year and correct window cutoff
+  ---
+  duration_ms: 8.693465
+  type: 'test'
+  ...
+# Subtest: strict missing target rejection
+ok 4 - strict missing target rejection
+  ---
+  duration_ms: 0.735395
+  type: 'test'
+  ...
+# Subtest: missing target explicit override
+ok 5 - missing target explicit override
+  ---
+  duration_ms: 3.385919
+  type: 'test'
+  ...
+# Subtest: weighted map actually changes with selected years and weights
+ok 6 - weighted map actually changes with selected years and weights
+  ---
+  duration_ms: 1.192292
+  type: 'test'
+  ...
+# Subtest: baseline change recomputes anomaly; sample SD
+ok 7 - baseline change recomputes anomaly; sample SD
+  ---
+  duration_ms: 0.307683
+  type: 'test'
+  ...
+# Subtest: climatology no years
+ok 8 - climatology no years
+  ---
+  duration_ms: 0.15317
+  type: 'test'
+  ...
+# Subtest: missing year fails, not silently replaced
+ok 9 - missing year fails, not silently replaced
+  ---
+  duration_ms: 0.456266
+  type: 'test'
+  ...
+# Subtest: rain totals leap year and temperature conversion
+ok 10 - rain totals leap year and temperature conversion
+  ---
+  duration_ms: 0.636877
+  type: 'test'
+  ...
+# Subtest: grid assembly resolves west and east, no duplicate cells
+ok 11 - grid assembly resolves west and east, no duplicate cells
+  ---
+  duration_ms: 0.634464
+  type: 'test'
+  ...
+# Subtest: URLs encode actual target month and field, 2m R2 level
+ok 12 - URLs encode actual target month and field, 2m R2 level
+  ---
+  duration_ms: 0.188423
+  type: 'test'
+  ...
+# Subtest: precip percentile and zero-baseline handling
+ok 13 - precip percentile and zero-baseline handling
+  ---
+  duration_ms: 0.285469
+  type: 'test'
+  ...
+# Subtest: CSV user observations extend actual archive without inventing missing days
+ok 14 - CSV user observations extend actual archive without inventing missing days
+  ---
+  duration_ms: 0.421333
+  type: 'test'
+  ...
+# Subtest: physical-only pattern ranking uses supplied field
+ok 15 - physical-only pattern ranking uses supplied field
+  ---
+  duration_ms: 1.361776
+  type: 'test'
+  ...
+# Subtest: walk-forward uses only earlier target years and historical reference data
+ok 16 - walk-forward uses only earlier target years and historical reference data
+  ---
+  duration_ms: 83.827909
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 251.994342
