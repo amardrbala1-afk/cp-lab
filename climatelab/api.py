@@ -80,6 +80,11 @@ def png(key: str):
     return Response(obj[1],media_type="image/png",headers={"Cache-Control":"private, no-store"})
 
 
+@app.get("/api/health")
+def health():
+    return {"service": "cp-lab", "status": "ok"}
+
+
 @app.get("/api/catalog")
 def catalog():
     return dict(regions=REGIONS, fields=FIELDS, sources=capabilities(),
