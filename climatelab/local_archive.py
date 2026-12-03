@@ -287,7 +287,7 @@ def _native(source, field, level, start, end, bounds, stride):
         total = total / duration
     if not np.isfinite(total.values).any():
         raise ValueError("كل خلايا الحقل المطلوب مفقودة")
-    total.attrs.update(units=FIELDS[field], source=source, source_title=doc["title"], source_url=doc["url"])
+    total.attrs = dict(start=start.isoformat(), end=end.isoformat(), sample_count=len(seen), units=FIELDS[field], source=source, source_title=doc["title"], source_url=doc["url"])
     return total
 
 
@@ -365,7 +365,7 @@ def _bridge(source, doc, field, level, start, end, bounds, stride):
     result = total / ((end - start).days + 1)
     if not np.isfinite(result.values).any():
         raise ValueError("لا توجد خلايا صالحة بعد المعايرة")
-    result.attrs.update(units=FIELDS[field], source=source, source_title=doc["title"], source_url=doc["url"],
+    result.attrs = dict(start=start.isoformat(), end=end.isoformat(), units=FIELDS[field], source=source, source_title=doc["title"], source_url=doc["url"],
                         reference_archive=primary, analysis_archive=recent, analysis_days=merged_days,
                         first_analysis_day=cut.isoformat(), calibration_years=",".join(map(str, years)))
     return result

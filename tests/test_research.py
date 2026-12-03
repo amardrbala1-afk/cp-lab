@@ -64,3 +64,26 @@ def test_rank_and_cutoff():
     assert sum(r["weight"] for r in rows)==pytest.approx(1)
     with pytest.raises(ValueError):
         check_forecast(config(),date(2000,1,1))
+
+
+def test_skill_applies_only_to_the_validated_forecast():
+    from climatelab.api import Forecast, forecast
+    from climatelab.models import Verification
+    from climatelab.verification import verify
+
+    experiment = Rank(issue="2025-01-01",target="2025-02-01",horizon="month",
+                      indices={"AO":1},archive={"first":1950,"last":1978},count=6)
+    request = Verification(experiment=experiment,grid=Grid(),baseline={"first":1950,"last":1978},
+                           calibration={"first":1981,"last":1992},testing={"first":2000,"last":2010},months=[2])
+    report=verify(request)
+    assert report["test"][report["selected"]]["n"] == len(report["cases"])
+    selected = report["settings"]
+    members = [] if selected is None else [
+        {"start":r["start"],"weight":r["weight"]} for r in rank(Rank.model_validate(selected))["rows"]]
+    cfg=config(target=experiment.target,members=members,baseline=request.baseline,kind="actual",
+               blend=0 if selected else 1)
+    payload=Forecast(issue=experiment.issue,product=cfg,evidence=report["id"])
+    assert forecast(payload)["historical_skill"] == report["test"][report["selected"]]
+    cfg.members=[config().members[0]]
+    cfg.blend=.3
+    assert forecast(payload)["historical_skill"] is None
