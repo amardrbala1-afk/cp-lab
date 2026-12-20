@@ -15,9 +15,9 @@ from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import Field
 
-from .analogs import rank
+from .analogs import coverage, rank
 from .diagnostics import diagnose
-from .grids import CACHE, capabilities, daily_cube
+from .grids import CACHE, capabilities, daily_cube, regional_manifest
 from .indices import load_indices, refresh_indices
 from .models import Composite, FIELDS, Grid, Model, Rank, REGIONS, Verification, period_end
 from .products import check_forecast, product
@@ -26,7 +26,7 @@ from .render import render_png
 from .verification import verify
 
 ROOT = Path(__file__).resolve().parents[1]
-app = FastAPI(title="Climate Planet Research Laboratory", version="1.0")
+app = FastAPI(title="Climate Planet Research Laboratory", version="2.0.2")
 app.add_middleware(CORSMiddleware, allow_origins=os.getenv("CPLAB_ORIGINS",
                    "https://amardrbala1-afk.github.io").split(","), allow_methods=["GET","POST"],
                    allow_headers=["Content-Type"])
@@ -88,9 +88,22 @@ def health():
 @app.get("/api/catalog")
 def catalog():
     return dict(regions=REGIONS, fields=FIELDS, sources=capabilities(),
+                noaa_offline=os.getenv("CPLAB_NOAA_OFFLINE") == "1",
+                bundled_grids=list(regional_manifest().values()),
                 indices={k:dict(start=str(s.index[0].date()),end=str(s.index[-1].date()),
-                                daily=s.attrs["daily"], source=s.attrs["source"])
+                                daily=s.attrs["daily"], source=s.attrs["source"],
+                                valid=int(s.count()), missing=int(s.isna().sum()),
+                                completeness=round(100 * s.count() / len(s), 2),
+                                retrieved_at=s.attrs.get("retrieved_at"), warning=s.attrs.get("warning"))
                          for k,s in load_indices().items()})
+
+
+@app.post("/api/indices/coverage")
+def check_coverage(cfg: Rank):
+    try:
+        return coverage(cfg)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
 
 
 @app.post("/api/analogs")

@@ -25,7 +25,8 @@
 <details open><summary>المؤشرات وأوزانها</summary><p>اختر المؤشر وحدد وزنه. يمثل Niño 3.4 مؤشر ENSO.</p><div id="indices" class="chips"></div></details>
 <details><summary>المطابقة الفيزيائية</summary><div id="physics"></div><button id="addPhysical">إضافة الشبكة المحددة للمطابقة</button><p>يُحفظ الحقل والمنطقة والمستوى عند الإضافة. يمكن جمع عدة شبكات وتعديل أوزانها.</p></details>
 <details><summary>إعدادات البحث والتشابه</summary><div class="pair" id="rankOptions"></div></details>
-<button class="primary" id="calc">حساب النظائر</button></div><div id="rankResult"></div></section>
+<div class="actions"><button class="primary" id="calc">حساب النظائر</button><button id="checkCoverage">فحص تغطية المؤشرات</button></div>
+<div id="coverageResult" aria-live="polite"></div></div><div id="rankResult"></div></section>
 <section class="panel" data-pane="maps"><div class="heading"><div><h2>مختبر الخرائط</h2><p>ركّب الحقول الجوية من الشبكات التاريخية الخام.</p></div><span class="instrument" aria-hidden="true">⌖</span></div>
 <div class="pair"><label>نوع الخريطة<select id="kind"></select></label><label>اختيار العينة<select id="selection"><option value="manual">سنوات يدوية</option><option value="ranked">النظائر المعتمدة</option></select></label></div>
 <div id="manualBox"><label>السنوات أو التواريخ والأوزان<textarea id="manual" dir="ltr" rows="2" placeholder="YYYY:weight, YYYY:weight"></textarea></label><small>افصل بفاصلة. اكتب السنة وحدها لوزن متساوٍ، أو التاريخ الكامل لتحديد بداية الأسبوع.</small></div>
@@ -42,7 +43,7 @@
 <div class="pair" id="verifyOptions"></div><label>أشهر إصدار الهدف (١–١٢)<input id="months" dir="ltr" placeholder="1, 2, …"></label>
 <button class="primary" id="verify">بدء الاختبار التاريخي</button><div id="verifyResult"></div></section>
 </div></div>
-<section class="panel" data-pane="data" hidden><h2>إدارة البيانات</h2><p>افحص عينة المصدر، راجع تغطية المؤشرات وحدّث الأرشيف المتاح.</p><div class="actions"><button id="probe">فحص اتصال المصادر</button><button id="inventory">عرض جرد المؤشرات</button><button id="refresh">تحديث سلاسل المؤشرات</button></div>
+<section class="panel" data-pane="data" hidden><h2>إدارة البيانات</h2><p>افحص عينة المصدر، راجع تغطية المؤشرات وحدّث الأرشيف المتاح.</p><div class="actions"><button id="probe">فحص اتصال المصادر</button><button id="regional">أرشيف خرائط بلاد الشام</button><button id="inventory">عرض جرد المؤشرات</button><button id="refresh">تحديث سلاسل المؤشرات</button></div>
 <details><summary>اتصال الواجهة بالخادم العلمي</summary><label>عنوان خدمة FastAPI<input type="url" id="endpoint" dir="ltr" placeholder="https://"></label><button id="connect">تطبيق الاتصال</button></details><div id="dataResult"></div></section>
 </main><footer><span>كوكب المناخ · مختبر الأبحاث المناخية</span><b dir="ltr">CP—LAB</b></footer>
 </body></html>

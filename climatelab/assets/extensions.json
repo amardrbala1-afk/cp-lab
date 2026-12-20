@@ -1,0 +1,451 @@
+{
+  "AO": {
+    "daily": true,
+    "source": "https://ftp.cpc.ncep.noaa.gov/cwlinks/norm.daily.ao.cdas.z1000.19500101_current.csv",
+    "retrieved_at": "2026-12-20T16:32:18+00:00",
+    "sha256": "74fb8a8d2f3130cadcd388dba3ebb62d2f5bb3b8421ac339951acdfde022f2f8",
+    "start": "2026-11-11",
+    "values": [
+      -1.86089754,
+      -1.89568415,
+      -1.44254293,
+      -0.50182893,
+      0.2519527,
+      0.71488784,
+      0.75033278,
+      0.46377001,
+      0.40449295,
+      0.34211833,
+      0.27120929,
+      0.08134307,
+      -0.34901376,
+      -0.54661975,
+      -0.07486264,
+      0.82140274,
+      0.99542846,
+      0.59200675,
+      0.33091968,
+      0.08526907,
+      0.29912671,
+      0.35820102,
+      0.64720635,
+      0.78831906,
+      -0.24669094,
+      -1.30836843,
+      -0.69347862,
+      -0.00544028,
+      0.73263639,
+      0.75794942,
+      0.06697481,
+      0.04897229,
+      1.03353222,
+      1.62409514,
+      1.63250753,
+      1.30871806,
+      1.47272853,
+      1.91777732
+    ]
+  },
+  "NAO": {
+    "daily": true,
+    "source": "https://ftp.cpc.ncep.noaa.gov/cwlinks/norm.daily.nao.cdas.z500.19500101_current.csv",
+    "retrieved_at": "2026-12-20T16:32:18+00:00",
+    "sha256": "00653cf9a2a8a4cd03421394b0f6417ffac70c7e880af42030c0297fcf64ddf6",
+    "start": "2026-11-11",
+    "values": [
+      -0.97059774,
+      -1.28401395,
+      -1.35224205,
+      -1.14319526,
+      -0.67711518,
+      -0.11305535,
+      0.35949138,
+      0.5110193,
+      0.39114401,
+      0.25516156,
+      0.10324338,
+      0.09373448,
+      0.20873134,
+      0.16518853,
+      0.58157085,
+      1.10728743,
+      0.96917567,
+      0.79489702,
+      0.91320976,
+      1.34243234,
+      1.15094595,
+      1.36773599,
+      1.25342535,
+      1.2353309,
+      1.07531401,
+      0.63526708,
+      0.30782836,
+      0.38821588,
+      0.40813281,
+      0.30781299,
+      0.07932173,
+      0.0564804,
+      0.14976376,
+      0.25605415,
+      0.68290211,
+      1.22524851,
+      1.41151585,
+      1.28505534
+    ]
+  },
+  "PNA": {
+    "daily": true,
+    "source": "https://ftp.cpc.ncep.noaa.gov/cwlinks/norm.daily.pna.cdas.z500.19500101_current.csv",
+    "retrieved_at": "2026-12-20T16:32:18+00:00",
+    "sha256": "28e30a2f59fb3cf3ad2256eff93dfe68fdd4c256d5a8854e960c24d5dcab8fad",
+    "start": "2026-11-11",
+    "values": [
+      1.6952569,
+      1.61739154,
+      1.57656457,
+      1.73369397,
+      1.57021997,
+      1.12984723,
+      0.84872146,
+      0.68814564,
+      0.56656181,
+      0.61693874,
+      0.77924878,
+      0.92955701,
+      1.2409122,
+      1.22612128,
+      1.20311666,
+      1.27877612,
+      1.37085645,
+      1.02553261,
+      0.73740178,
+      0.64051548,
+      0.77647073,
+      0.83741105,
+      0.9679843,
+      0.95806425,
+      0.95270665,
+      0.9943428,
+      0.85389682,
+      0.56186479,
+      0.45866279,
+      0.54078445,
+      0.73831036,
+      0.84548846,
+      0.78862351,
+      1.08191924,
+      0.90626061,
+      0.75457577,
+      0.62371043,
+      0.49186983
+    ]
+  },
+  "RMM1": {
+    "daily": true,
+    "source": "https://www.bom.gov.au/clim_data/IDCKGEM000/rmm.74toRealtime.txt",
+    "retrieved_at": "2026-12-20T16:32:24+00:00",
+    "sha256": "920ae4067e68d038943304b38404099284b82e444d7f34da9fe6497ccb2ef39c",
+    "start": "2026-11-30",
+    "values": [
+      -0.90491569,
+      -0.86751622,
+      -0.91045177,
+      -0.83194077,
+      -0.7309339,
+      -0.51673305,
+      -0.14286931,
+      0.11811414,
+      0.23856229,
+      0.13713391,
+      0.28989023,
+      0.32291302,
+      0.56767452,
+      0.79067326,
+      0.98096991,
+      0.72814667,
+      0.59197718,
+      0.60091907,
+      0.46540421
+    ]
+  },
+  "RMM2": {
+    "daily": true,
+    "source": "https://www.bom.gov.au/clim_data/IDCKGEM000/rmm.74toRealtime.txt",
+    "retrieved_at": "2026-12-20T16:32:24+00:00",
+    "sha256": "920ae4067e68d038943304b38404099284b82e444d7f34da9fe6497ccb2ef39c",
+    "start": "2026-11-30",
+    "values": [
+      -0.91416258,
+      -1.2778225,
+      -1.451861,
+      -1.5124044,
+      -1.5587574,
+      -1.7184974,
+      -1.7113614,
+      -1.5999734,
+      -1.5256708,
+      -1.7822853,
+      -2.1657531,
+      -2.5166025,
+      -2.7925236,
+      -2.8251131,
+      -2.7974615,
+      -2.6632514,
+      -2.5136125,
+      -2.1611025,
+      -1.7446654
+    ]
+  },
+  "NINO34": {
+    "daily": false,
+    "source": "https://psl.noaa.gov/data/timeseries/month/data/nino34.long.anom.data",
+    "retrieved_at": "2026-12-20T16:32:17+00:00",
+    "sha256": "beccdf74fddde5f64cb0291912d765a3da2512d85f0700ce04d9320ca63e8454",
+    "start": "2026-10-01",
+    "values": [
+      2.94
+    ]
+  },
+  "PDO": {
+    "daily": false,
+    "source": "https://psl.noaa.gov/data/timeseries/month/data/pdo.timeseries.sstens.data",
+    "retrieved_at": "2026-12-20T16:32:18+00:00",
+    "sha256": "3612b99243ebbbc2b67712ab17ad2c0f1ddb478f75d4ed1a01a8edf6ce1ff932",
+    "start": "2026-10-01",
+    "values": [
+      -1.896
+    ]
+  },
+  "SOI": {
+    "daily": false,
+    "source": "https://www.cpc.ncep.noaa.gov/data/indices/soi",
+    "retrieved_at": "2026-12-20T16:32:23+00:00",
+    "sha256": "e0357875a48152e99a9f27f8bac297c048f8e4b91d90b794cb191aa1351438d2",
+    "start": "2026-11-01",
+    "values": [
+      -1.9
+    ]
+  },
+  "EA": {
+    "daily": false,
+    "source": "https://ftp.cpc.ncep.noaa.gov/wd52dg/data/indices/tele_index.nh",
+    "retrieved_at": "2026-12-20T16:32:19+00:00",
+    "sha256": "f20bfc60c89678df5845eb13428893cb1b22d8d58a1c878cc1dad6d700e38b1e",
+    "start": "2026-11-01",
+    "values": [
+      1.31
+    ]
+  },
+  "EAWR": {
+    "daily": false,
+    "source": "https://ftp.cpc.ncep.noaa.gov/wd52dg/data/indices/tele_index.nh",
+    "retrieved_at": "2026-12-20T16:32:19+00:00",
+    "sha256": "f20bfc60c89678df5845eb13428893cb1b22d8d58a1c878cc1dad6d700e38b1e",
+    "start": "2026-11-01",
+    "values": [
+      0.71
+    ]
+  },
+  "SCA": {
+    "daily": false,
+    "source": "https://ftp.cpc.ncep.noaa.gov/wd52dg/data/indices/tele_index.nh",
+    "retrieved_at": "2026-12-20T16:32:19+00:00",
+    "sha256": "f20bfc60c89678df5845eb13428893cb1b22d8d58a1c878cc1dad6d700e38b1e",
+    "start": "2026-11-01",
+    "values": [
+      -0.79
+    ]
+  },
+  "WP": {
+    "daily": false,
+    "source": "https://ftp.cpc.ncep.noaa.gov/wd52dg/data/indices/tele_index.nh",
+    "retrieved_at": "2026-12-20T16:32:19+00:00",
+    "sha256": "f20bfc60c89678df5845eb13428893cb1b22d8d58a1c878cc1dad6d700e38b1e",
+    "start": "2026-11-01",
+    "values": [
+      1.64
+    ]
+  },
+  "EPNP": {
+    "daily": false,
+    "source": "https://ftp.cpc.ncep.noaa.gov/wd52dg/data/indices/tele_index.nh",
+    "retrieved_at": "2026-12-20T16:32:19+00:00",
+    "sha256": "f20bfc60c89678df5845eb13428893cb1b22d8d58a1c878cc1dad6d700e38b1e",
+    "start": "2026-11-01",
+    "values": [
+      -0.03
+    ]
+  },
+  "POL": {
+    "daily": false,
+    "source": "https://ftp.cpc.ncep.noaa.gov/wd52dg/data/indices/tele_index.nh",
+    "retrieved_at": "2026-12-20T16:32:19+00:00",
+    "sha256": "f20bfc60c89678df5845eb13428893cb1b22d8d58a1c878cc1dad6d700e38b1e",
+    "start": "2026-11-01",
+    "values": [
+      -1.53
+    ]
+  },
+  "IOD": {
+    "daily": false,
+    "source": "https://www.cpc.ncep.noaa.gov/products/international/ocean_monitoring/IODMI/mnth.ersstv6.clim19912020.dmi_current.txt",
+    "retrieved_at": "2026-12-20T16:32:23+00:00",
+    "sha256": "1311480754be2666c730aa5ba79a515cbf096f1d90364a99dd1e8f058a98734e",
+    "start": "2026-09-01",
+    "values": [
+      0.9,
+      0.95,
+      0.77
+    ]
+  },
+  "QBO100": {
+    "daily": false,
+    "source": "https://www.atmohub.kit.edu/data/radiosonde_tropical_eastward_wind_195301-202611.nc",
+    "retrieved_at": "2026-12-20T16:32:24+00:00",
+    "sha256": "7efd3139b7b54cd26d8746253327e0612095db4e8c01134d46a345fbf4d1ef89",
+    "start": "2026-11-01",
+    "values": [
+      -2.9
+    ]
+  },
+  "QBO90": {
+    "daily": false,
+    "source": "https://www.atmohub.kit.edu/data/radiosonde_tropical_eastward_wind_195301-202611.nc",
+    "retrieved_at": "2026-12-20T16:32:24+00:00",
+    "sha256": "7efd3139b7b54cd26d8746253327e0612095db4e8c01134d46a345fbf4d1ef89",
+    "start": "2026-11-01",
+    "values": [
+      1.6
+    ]
+  },
+  "QBO80": {
+    "daily": false,
+    "source": "https://www.atmohub.kit.edu/data/radiosonde_tropical_eastward_wind_195301-202611.nc",
+    "retrieved_at": "2026-12-20T16:32:24+00:00",
+    "sha256": "7efd3139b7b54cd26d8746253327e0612095db4e8c01134d46a345fbf4d1ef89",
+    "start": "2026-11-01",
+    "values": [
+      3.9
+    ]
+  },
+  "QBO70": {
+    "daily": false,
+    "source": "https://www.atmohub.kit.edu/data/radiosonde_tropical_eastward_wind_195301-202611.nc",
+    "retrieved_at": "2026-12-20T16:32:24+00:00",
+    "sha256": "7efd3139b7b54cd26d8746253327e0612095db4e8c01134d46a345fbf4d1ef89",
+    "start": "2026-11-01",
+    "values": [
+      6.3
+    ]
+  },
+  "QBO60": {
+    "daily": false,
+    "source": "https://www.atmohub.kit.edu/data/radiosonde_tropical_eastward_wind_195301-202611.nc",
+    "retrieved_at": "2026-12-20T16:32:24+00:00",
+    "sha256": "7efd3139b7b54cd26d8746253327e0612095db4e8c01134d46a345fbf4d1ef89",
+    "start": "2026-11-01",
+    "values": [
+      8.1
+    ]
+  },
+  "QBO50": {
+    "daily": false,
+    "source": "https://www.atmohub.kit.edu/data/radiosonde_tropical_eastward_wind_195301-202611.nc",
+    "retrieved_at": "2026-12-20T16:32:24+00:00",
+    "sha256": "7efd3139b7b54cd26d8746253327e0612095db4e8c01134d46a345fbf4d1ef89",
+    "start": "2026-11-01",
+    "values": [
+      10.4
+    ]
+  },
+  "QBO45": {
+    "daily": false,
+    "source": "https://www.atmohub.kit.edu/data/radiosonde_tropical_eastward_wind_195301-202611.nc",
+    "retrieved_at": "2026-12-20T16:32:24+00:00",
+    "sha256": "7efd3139b7b54cd26d8746253327e0612095db4e8c01134d46a345fbf4d1ef89",
+    "start": "2026-11-01",
+    "values": [
+      11.3
+    ]
+  },
+  "QBO40": {
+    "daily": false,
+    "source": "https://www.atmohub.kit.edu/data/radiosonde_tropical_eastward_wind_195301-202611.nc",
+    "retrieved_at": "2026-12-20T16:32:24+00:00",
+    "sha256": "7efd3139b7b54cd26d8746253327e0612095db4e8c01134d46a345fbf4d1ef89",
+    "start": "2026-11-01",
+    "values": [
+      12.5
+    ]
+  },
+  "QBO35": {
+    "daily": false,
+    "source": "https://www.atmohub.kit.edu/data/radiosonde_tropical_eastward_wind_195301-202611.nc",
+    "retrieved_at": "2026-12-20T16:32:24+00:00",
+    "sha256": "7efd3139b7b54cd26d8746253327e0612095db4e8c01134d46a345fbf4d1ef89",
+    "start": "2026-11-01",
+    "values": [
+      11.9
+    ]
+  },
+  "QBO30": {
+    "daily": false,
+    "source": "https://www.atmohub.kit.edu/data/radiosonde_tropical_eastward_wind_195301-202611.nc",
+    "retrieved_at": "2026-12-20T16:32:24+00:00",
+    "sha256": "7efd3139b7b54cd26d8746253327e0612095db4e8c01134d46a345fbf4d1ef89",
+    "start": "2026-11-01",
+    "values": [
+      12.7
+    ]
+  },
+  "QBO25": {
+    "daily": false,
+    "source": "https://www.atmohub.kit.edu/data/radiosonde_tropical_eastward_wind_195301-202611.nc",
+    "retrieved_at": "2026-12-20T16:32:24+00:00",
+    "sha256": "7efd3139b7b54cd26d8746253327e0612095db4e8c01134d46a345fbf4d1ef89",
+    "start": "2026-11-01",
+    "values": [
+      14.8
+    ]
+  },
+  "QBO20": {
+    "daily": false,
+    "source": "https://www.atmohub.kit.edu/data/radiosonde_tropical_eastward_wind_195301-202611.nc",
+    "retrieved_at": "2026-12-20T16:32:24+00:00",
+    "sha256": "7efd3139b7b54cd26d8746253327e0612095db4e8c01134d46a345fbf4d1ef89",
+    "start": "2026-11-01",
+    "values": [
+      16.7
+    ]
+  },
+  "QBO15": {
+    "daily": false,
+    "source": "https://www.atmohub.kit.edu/data/radiosonde_tropical_eastward_wind_195301-202611.nc",
+    "retrieved_at": "2026-12-20T16:32:24+00:00",
+    "sha256": "7efd3139b7b54cd26d8746253327e0612095db4e8c01134d46a345fbf4d1ef89",
+    "start": "2026-11-01",
+    "values": [
+      7.0
+    ]
+  },
+  "QBO12": {
+    "daily": false,
+    "source": "https://www.atmohub.kit.edu/data/radiosonde_tropical_eastward_wind_195301-202611.nc",
+    "retrieved_at": "2026-12-20T16:32:24+00:00",
+    "sha256": "7efd3139b7b54cd26d8746253327e0612095db4e8c01134d46a345fbf4d1ef89",
+    "start": "2026-11-01",
+    "values": [
+      -8.1
+    ]
+  },
+  "QBO10": {
+    "daily": false,
+    "source": "https://www.atmohub.kit.edu/data/radiosonde_tropical_eastward_wind_195301-202611.nc",
+    "retrieved_at": "2026-12-20T16:32:24+00:00",
+    "sha256": "7efd3139b7b54cd26d8746253327e0612095db4e8c01134d46a345fbf4d1ef89",
+    "start": "2026-11-01",
+    "values": [
+      -19.6
+    ]
+  }
+}

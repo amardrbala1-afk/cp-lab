@@ -137,16 +137,64 @@ def _read(path, mtime):
                             attrs={"units": str(f["unit"]), "source": str(f["source"])})
 
 
-def archive(grid: Grid, year=None):
+def archive_path(grid: Grid, year=None):
     bounds = [int(x) if float(x).is_integer() else x for x in grid.bounds]
     key = json.dumps([3, grid.source, grid.field, grid.level, bounds, grid.stride, year])
-    directory = CACHE / "noaa"
+    return CACHE / "noaa" / (hashlib.sha256(key.encode()).hexdigest()+".npz")
+
+
+def _check_replacement(path, raw):
+    times = pd.DatetimeIndex(raw["time"])
+    values = raw["values"]
+    if times.empty or times.hasnans or times.has_duplicates or not times.is_monotonic_increasing:
+        raise ValueError("محور الزمن فارغ أو مكرر أو غير مرتب")
+    if values.shape != (len(times), len(raw["lat"]), len(raw["lon"])):
+        raise ValueError("أبعاد الشبكة لا تطابق المحاور")
+    if not np.isfinite(values).any(axis=(1,2)).all():
+        raise ValueError("توجد فترة بلا قياسات في المجال")
+    if path.exists():
+        old = _read(str(path), path.stat().st_mtime_ns)
+        if (old.attrs["units"] != raw["unit"] or not np.array_equal(old.lat.values, raw["lat"])
+                or not np.array_equal(old.lon.values, raw["lon"])):
+            raise ValueError("تغيّرت شبكة المصدر أو وحداته. احتُفظ بالأرشيف السابق")
+        positions = times.get_indexer(old.time.values)
+        if (positions < 0).any():
+            raise ValueError("فقد التحديث تواريخ سابقة")
+        for offset in range(0,len(positions),32):
+            sl = slice(offset,offset+32)
+            if (np.isfinite(old.values[sl]) & ~np.isfinite(values[positions[sl]])).any():
+                raise ValueError("فقد التحديث قياسات سابقة")
+
+
+@lru_cache(maxsize=1)
+def regional_manifest():
+    return json.loads((Path(__file__).parent / "assets/levant/manifest.json").read_text())
+
+
+@lru_cache(maxsize=6)
+def _regional(name):
+    record = regional_manifest().get(name)
+    if not record:
+        raise ValueError("الشبكة غير متوفرة محلياً لهذا الحقل أو الفترة أو المجال")
+    path = Path(__file__).parent / "assets/levant" / record["file"]
+    if hashlib.sha256(path.read_bytes()).hexdigest() != record["sha256"]:
+        raise ValueError("ملف الشبكة الإقليمية تالف")
+    return _read(str(path), path.stat().st_mtime_ns)
+
+
+def archive(grid: Grid, year=None):
+    path = archive_path(grid, year)
+    directory = path.parent
+    if os.getenv("CPLAB_NOAA_OFFLINE") == "1":
+        if not path.exists():
+            return _regional(path.name)
+        return _read(str(path), path.stat().st_mtime_ns)
     directory.mkdir(parents=True, exist_ok=True)
-    path = directory / (hashlib.sha256(key.encode()).hexdigest()+".npz")
     ttl = 86400 if year is None or year >= date.today().year - 1 else float("inf")
     with FileLock(str(path)+".lock", timeout=600):
         if not path.exists() or time.time() - path.stat().st_mtime > ttl:
             raw = _fetch(grid, year)
+            _check_replacement(path, raw)
             with NamedTemporaryFile(dir=directory, delete=False) as tmp:
                 try:
                     np.savez_compressed(tmp, **raw)

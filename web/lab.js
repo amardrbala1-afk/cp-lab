@@ -76,7 +76,7 @@ function clearVisuals() {
 }
 function invalidate(scope) {
   generation++;msg();clearVisuals();
-  if(scope==="rank" || scope==="all"){ranking=null;$("rankResult").replaceChildren();renderChosen();}
+  if(scope==="rank" || scope==="all"){ranking=null;$("coverageResult").replaceChildren();$("rankResult").replaceChildren();renderChosen();}
   if(scope!=="member"){verification=null;$("verifyResult").replaceChildren();}
 }
 async function raw(path, config={}) {
@@ -97,7 +97,7 @@ async function job(path, body, done) {
       const result=await raw("/api/jobs/"+id);
       if(revision!==generation) return;
       if(result.state==="failed")throw Error(result.error);
-      if(result.state==="done"){done(result.result);msg("اكتمل الحساب.");return;}
+      if(result.state==="done"){msg("اكتمل الحساب.");done(result.result);return;}
       await new Promise(resolve=>setTimeout(resolve,700));
     }
   } catch(e){if(revision===generation)msg(e.message,true);}
@@ -260,7 +260,51 @@ options("mapOptions",[["projection","الإسقاط",{plate:"جغرافي",lambe
  ["width","عرض PNG بالبكسل","number",1350],["height","ارتفاع PNG بالبكسل","number",1080],["blend","مساهمة المناخ %","number",0]]);
 options("verifyOptions",[["calFirst","بداية المعايرة","number"],["calLast","نهاية المعايرة","number"],["testFirst","بداية الاختبار","number"],["testLast","نهاية الاختبار","number"]]);
 safeClick("addPhysical",()=>{physics.push({...grid(),weight:1});invalidate("rank");editPhysics();});
-safeClick("calc",()=>{invalidate("rank");return job("/api/analogs",experiment(),r=>{presentRanking(r);$("selection").value="ranked";sync();});});
+function showCoverage(report) {
+  const box=$("coverageResult");
+  box.replaceChildren();
+  if (!report.rows.length) {
+    box.append(el("p","لم تُحدّد مؤشرات رصدية. تُفحص الحقول المكانية عند الحساب."));
+    return;
+  }
+  box.append(el("h3",report.ready?"اكتملت سجلات المؤشرات المطلوبة":"توجد فجوات في سجلات المؤشرات"));
+  const format=(day,daily)=>daily?day:day.slice(0,7);
+  columns(box,["المؤشر","من","حتى","آخر رصد","عدد القيم المفقودة"],report.rows.map(r=>[
+    r.key,format(r.first,r.daily),format(r.last,r.daily),format(r.available,r.daily),
+    r.missing.length?expandable(String(r.missing.length),el("span",r.missing.map(d=>format(d,r.daily)).join("، "))):"0"
+  ]));
+  if (report.ready) return;
+  const {lag,month_lag}=report.suggested;
+  if (lag===null || month_lag===null) {
+    box.append(el("p","لا توجد نافذة مكتملة ضمن حدود التأخير. حدّث الأرشيف أو راجع المؤشرات المختارة."));
+    return;
+  }
+  const labels=[];
+  if (lag!==undefined) labels.push("التأخر اليومي إلى "+lag);
+  if (month_lag!==undefined) labels.push("التأخر الشهري إلى "+month_lag);
+  const apply=el("button","ضبط "+labels.join(" و"));
+  apply.id="useCoverage";
+  box.append(el("p","يبقى تاريخ الإصدار ثابتاً. يسري التأخير على المقارنة التاريخية أيضاً، ويشمل التأخير اليومي الحقول المكانية."),apply);
+  apply.onclick=()=>{
+    if(lag!==undefined) $("lag").value=lag;
+    if(month_lag!==undefined) $("monthLag").value=month_lag;
+    $("rankOptions").closest("details").open=true;
+    $("checkCoverage").click();
+  };
+}
+async function preflight(calculate) {
+  invalidate("rank");
+  const cfg=experiment(), revision=generation;
+  if(Object.values(cfg.indices).some(w=>w>0)||!calculate) {
+    const report=await raw("/api/indices/coverage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(cfg)});
+    if(generation!==revision) return;
+    showCoverage(report);
+    if(!report.ready || !calculate) return;
+  }
+  return job("/api/analogs",cfg,r=>{presentRanking(r);$("selection").value="ranked";sync();});
+}
+safeClick("checkCoverage",()=>preflight(false));
+safeClick("calc",()=>preflight(true));
 safeClick("generate",()=>{clearVisuals();return job("/api/maps",composition(),showMap);});
 safeClick("predict",()=>{clearVisuals();const cfg=composition("actual");cfg.threshold=number("forecastThreshold",true);
  return job("/api/forecast",{issue:dateValue("issue"),product:cfg,evidence:verification?.id},showForecast);});
@@ -269,9 +313,29 @@ safeClick("verify",()=>{verification=null;$("verifyResult").replaceChildren();re
 safeClick("diagnose",()=>{const box=$("diagResult");box.replaceChildren();return job("/api/diagnostics",{grid:grid(),start:dateValue("diagStart"),end:dateValue("diagEnd")},rows=>{
  if(!rows.length){box.append(el("p","يتوفر التشخيص للضغط السطحي أو Z500 أو الرياح الغربية عند 300 و10 hPa."));return;}columns(box,["النظام","الحالة","التشخيص","القياسات"],rows.map(r=>[r.label,r.status,r.detail,JSON.stringify(r.metrics)]));});});
 function dataTable(head,rows){const b=$("dataResult");b.replaceChildren();columns(b,head,rows);}
-safeClick("inventory",()=>dataTable(["المؤشر","التواتر","البداية","النهاية","المصدر"],Object.entries(catalog.indices).map(([k,v])=>[k,v.daily?"يومي":"شهري",v.start,v.end,v.source])));
+safeClick("regional",async()=>{
+  const info=await raw("/api/catalog");
+  dataTable(["المصدر","الحقل","أول شهر","آخر شهر","عدد الأشهر","أبعاد الشبكة","الوحدة"],
+    info.bundled_grids.map(r=>[r.grid.source.toUpperCase(),info.fields[r.grid.field]+(r.grid.level?" "+r.grid.level+" hPa":""),
+       r.start.slice(0,7),r.end.slice(0,7),r.steps,r.shape.slice(1).join(" × "),r.unit]));
+  $("dataResult").prepend(el("p","نسخة شهرية مرفقة للمنطقة من 32 إلى 43 شرقاً ومن 28 إلى 39 شمالاً. "+
+    (info.noaa_offline?"يستخدم المحرك الشبكات المحفوظة أولاً ثم المرفقة.":"الجلب المباشر لشبكات NOAA مفعّل. قد تختلف تغطية المصدر عن النسخة المرفقة.")));
+});
+safeClick("inventory",async()=>{
+  const fresh=await raw("/api/catalog");
+  catalog=fresh;
+  dataTable(["المؤشر","التواتر","البداية","آخر رصد","اكتمال السجل %","الفجوات","وقت الجلب UTC","المصدر"],
+    Object.entries(fresh.indices).map(([k,v])=>[k,v.daily?"يومي":"شهري",v.start,v.end,
+      pretty(v.completeness,2),v.missing,v.retrieved_at?.slice(0,16).replace("T"," ")||"غير مسجّل",
+      expandable(v.warning?"تنبيه":"تفاصيل",el("p",[v.warning,v.source].filter(Boolean).join(" · ")))]));
+});
 safeClick("probe",()=>job("/api/sources/probe",{},rows=>dataTable(["المصدر","حالة الوصول","الفحص","وقت UTC"],rows.map(r=>[r.label,r.status,r.detail,r.checked_at]))));
-safeClick("refresh",()=>job("/api/indices/refresh",{},rows=>{dataTable(["المؤشر","الحالة","التفاصيل"],rows.map(r=>[r.id,r.status,r.detail]));invalidate("rank");raw("/api/catalog").then(v=>catalog=v).catch(e=>msg(e.message,true));}));
+safeClick("refresh",()=>job("/api/indices/refresh",{},rows=>{
+  invalidate("rank");
+  const failed=rows.filter(r=>r.status==="error").length;
+  msg(failed?"تعثّر تحديث "+failed+" من "+rows.length+" مصادر. احتفظنا بالسجلات السابقة.":"اكتمل فحص المصادر. راجع تاريخ آخر رصد لكل سلسلة.",failed>0);
+  dataTable(["المصدر","الحالة","آخر رصد بالمجموعة","التفاصيل"],rows.map(r=>[r.id,r.status==="error"?"تعثّر":"تم",r.end||"—",r.detail]));
+}));
 safeClick("connect",async()=>{const s=$("endpoint").value.trim().replace(/\/$/,"");if(s&&!/^https?:\/\//i.test(s))throw Error("أدخل عنوان HTTP أو HTTPS كاملاً");base=s;invalidate("all");await connect();localStorage.setItem("cplab.api",base);msg("تم الاتصال بالخادم.");});
 document.addEventListener("input",e=>{
  const n=e.target;if(!n.matches("input,textarea,select")||n.closest("#rankResult")||n.id==="endpoint")return;
