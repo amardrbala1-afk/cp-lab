@@ -24,6 +24,44 @@ def windows(series, dates, cfg):
     return np.where((loc >= 0) & (loc < len(raw)), raw[np.clip(loc, 0, len(raw)-1)], np.nan)
 
 
+def coverage(cfg: Rank, series=None):
+    """Inspect observations only, without extrapolation or changing the issue date."""
+    series = load_indices() if series is None else series
+    rows, suggestions = [], {}
+    for daily, field, maximum in [(True, "lag", 90), (False, "month_lag", 12)]:
+        current = getattr(cfg, field)
+        shifts = np.arange(maximum - current + 1)
+        complete = np.ones(len(shifts), dtype=bool)
+        issue = pd.Timestamp(cfg.issue)
+        if daily:
+            dates = issue - pd.to_timedelta(shifts, unit="D")
+            end = issue - pd.Timedelta(days=current + 1)
+            timeline = pd.date_range(end=end, periods=cfg.daily_window, freq="D")
+        else:
+            start = issue.replace(day=1)
+            dates = pd.date_range(end=start, periods=len(shifts), freq="MS")[::-1]
+            end = start - pd.offsets.MonthBegin(current + 1)
+            timeline = pd.date_range(end=end, periods=cfg.monthly_window, freq="MS")
+        for key, weight in cfg.indices.items():
+            if not weight:
+                continue
+            if key not in series:
+                raise ValueError(f"مؤشر غير موجود في الأرشيف: {key}")
+            s = series[key]
+            if s.attrs["daily"] != daily:
+                continue
+            valid = np.isfinite(windows(s, dates, cfg))
+            complete &= valid.all(axis=1)
+            missing = timeline[~valid[0]]
+            rows.append(dict(key=key, daily=daily, first=str(timeline[0].date()),
+                             last=str(end.date()), available=str(s.index[-1].date()),
+                             missing=[str(t.date()) for t in missing]))
+        if not complete[0]:
+            ok = np.flatnonzero(complete)
+            suggestions[field] = int(current + ok[0]) if len(ok) else None
+    return dict(ready=not suggestions, rows=rows, suggested=suggestions)
+
+
 def _candidates(cfg):
     starts, targets = [], []
     for year in cfg.archive.years():
@@ -116,7 +154,12 @@ def rank(cfg: Rank, series=None):
     for key in sorted(keys, key=lambda k: -cfg.indices[k]):
         matrix = windows(series[key], all_dates, cfg)
         if not np.isfinite(matrix[0]).all() or key in forecasts and not np.isfinite(forecasts[key][0]):
-            raise ValueError(f"بيانات الإصدار غير مكتملة للمؤشر {key}")
+            if not np.isfinite(matrix[0]).all():
+                report = coverage(cfg, series)
+                missing = "، ".join(f"{r['key']} ({r['missing'][0]})"
+                                    for r in report["rows"] if r["missing"])
+                raise ValueError(f"أول رصد مفقود لكل مؤشر: {missing}. افحص تغطية المؤشرات قبل الحساب.")
+            raise ValueError(f"لا يتوفر توقع مؤرشف للمؤشر {key} منشور عند الإصدار")
         d, level, slope, persistence = _index_distance(matrix, cfg.metric, forecasts.get(key))
         if cfg.metric == "adaptive":
             redundant = False

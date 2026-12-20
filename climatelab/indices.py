@@ -89,7 +89,18 @@ def _bundled():
     expected = {"AO", "NAO", "PNA", "NINO34", "SOI", "PDO", "IOD", "RMM1", "RMM2", "EA", "EAWR", "SCA"}
     if not expected.issubset(records):
         raise ValueError("أرشيف المؤشرات الأساسي غير مكتمل")
-    return {name: _decode(name, item) for name, item in records.items()}
+    base = {name: _decode(name, item) for name, item in records.items()}
+    # Keep the original observations intact. Only append contiguous source tails.
+    tails = json.loads((ASSETS.parent / "extensions.json").read_text())
+    for key, record in tails.items():
+        old = base[key]
+        tail = _decode(key, record)
+        step = pd.offsets.Day() if old.attrs["daily"] else pd.offsets.MonthBegin()
+        if old.attrs["daily"] != tail.attrs["daily"] or old.index[-1] + step != tail.index[0]:
+            raise ValueError(f"{key}: امتداد الأرشيف غير متصل")
+        base[key] = pd.concat([old, tail])
+        base[key].attrs = {**tail.attrs, "base_source": old.attrs["source"]}
+    return base
 
 
 @lru_cache(maxsize=24)
@@ -102,17 +113,45 @@ def _read_records(path, product, signature):
     return {product: _decode(product, document)}
 
 
+def _guard_coverage(old, new):
+    if old is None:
+        return
+    if (old.attrs["daily"] != new.attrs["daily"] or new.index[0] > old.index[0]
+            or new.index[-1] < old.index[-1]):
+        raise ValueError(f"{new.name}: التغطية أقصر من المحفوظة أو تغير التواتر")
+    lost = old.notna() & new.reindex(old.index).isna()
+    if lost.any():
+        raise ValueError(f"{new.name}: فقد المصدر {lost.sum()} قيمة سابقة بدءاً من {lost.idxmax().date()}")
+
+
+def _baseline():
+    records = _bundled().copy()
+    for name in SOURCES:
+        if name in records or name in GROUPS:
+            continue
+        path = ASSETS / (name + ".json")
+        stat = path.stat()
+        records.update(_read_records(path, name, (stat.st_ino, stat.st_mtime_ns, stat.st_size)))
+    return records
+
+
 def load_indices() -> dict[str, pd.Series]:
     """Return independent copies; a missing day or month stays NaN."""
-    records = _bundled().copy()
+    records = _baseline()
     for name in SOURCES:
         path = _cache() / (name + ".json")
         if not path.is_file():
-            if name in records or name in GROUPS:
-                continue
-            path = ASSETS / (name + ".json")
-        stat = path.stat()
-        records.update(_read_records(path, name, (stat.st_ino, stat.st_mtime_ns, stat.st_size)))
+            continue
+        try:
+            stat = path.stat()
+            cached = _read_records(path, name, (stat.st_ino, stat.st_mtime_ns, stat.st_size))
+            for key, candidate in cached.items():
+                _guard_coverage(records[key], candidate)
+            records.update(cached)
+        except (ValueError, OSError, KeyError, TypeError, AttributeError, OverflowError) as exc:
+            for key in GROUPS.get(name, (name,)):
+                records[key] = records[key].copy()
+                records[key].attrs["warning"] = f"استُخدمت النسخة المرفقة: {str(exc)[:150]}"
     amplitude = np.hypot(records["RMM1"], records["RMM2"]).rename("MJO")
     amplitude.attrs = {"daily": True, "source": "Wheeler–Hendon RMM1/RMM2 · " + records["RMM1"].attrs["source"]}
     records["MJO"] = amplitude
@@ -307,15 +346,17 @@ def _update(name, directory, client):
         # Also serialize overlapping manual refreshes, so an earlier fetch cannot win a race.
         with FileLock(str(target) + ".lock", timeout=150):
             updated = _retrieve(name, client)
-            existing = _bundled().copy()
-            fallback = target if target.exists() else ASSETS / target.name
-            if fallback.exists():
-                stat = fallback.stat()
-                existing.update(_read_records(fallback, name, (stat.st_ino, stat.st_mtime_ns, stat.st_size)))
+            existing = _baseline()
             for key, series in updated.items():
-                old = existing.get(key)
-                if old is not None and (series.index[0] > old.index[0] or series.index[-1] < old.index[-1]):
-                    raise ValueError(f"{key}: تغطية الملف المستلم أقصر من الأرشيف المحفوظ")
+                _guard_coverage(existing.get(key), series)
+            if target.exists():
+                stat = target.stat()
+                try:
+                    cached = _read_records(target, name, (stat.st_ino, stat.st_mtime_ns, stat.st_size))
+                except (ValueError, KeyError, TypeError, AttributeError, OverflowError):
+                    cached = {}  # A validated download can repair unreadable cache entries.
+                for key, series in updated.items():
+                    _guard_coverage(cached.get(key), series)
             document = {key: _record(series) for key, series in updated.items()}
             temporary = None
             try:
@@ -338,13 +379,16 @@ def _update(name, directory, client):
                     checked_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
 
 
-def refresh_indices() -> list[dict]:
+def refresh_indices(products=None) -> list[dict]:
     """Check entire responses and atomically replace each successful series independently."""
+    products = list(SOURCES if products is None else dict.fromkeys(products))
+    if not products or set(products) - SOURCES.keys():
+        raise ValueError("حدد مصادر معروفة للتحديث")
     directory = _cache()
     directory.mkdir(exist_ok=True, parents=True)
     with httpx.Client(follow_redirects=True, timeout=httpx.Timeout(120, connect=15)) as client:
         with ThreadPoolExecutor(max_workers=4) as pool:
-            return list(pool.map(lambda name: _update(name, directory, client), SOURCES))
+            return list(pool.map(lambda name: _update(name, directory, client), products))
 
 
 @lru_cache(maxsize=2)

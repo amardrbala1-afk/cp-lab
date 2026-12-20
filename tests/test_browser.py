@@ -45,3 +45,41 @@ def test_interactive_lab():
         assert page.locator("#target").input_value()=="2018-06-01"
         assert not errors
         browser.close()
+
+
+def test_explicit_lag_before_ranking(monkeypatch, tmp_path):
+    monkeypatch.setenv("CPLAB_CACHE", str(tmp_path))
+    with TestClient(app) as client, sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM") or shutil.which("chromium"))
+        page = browser.new_page(viewport={"width":390,"height":844})
+        calls = []
+        def serve(route):
+            req = route.request
+            path = urlsplit(req.url).path
+            calls.append(path)
+            r = client.request(req.method, path, content=req.post_data, headers={"Content-Type":"application/json"})
+            route.fulfill(status=r.status_code, body=r.content, content_type=r.headers.get("content-type"))
+        page.route("http://lab.test/**", serve)
+        page.goto("http://lab.test/")
+        page.locator('[data-tab="analogs"]').click()
+        for key,value in dict(issue="2026-12-20", target="2027-01-01", archiveFirst="1979", archiveLast="2025").items():
+            page.locator("#"+key).fill(value)
+        for key in ["AO","NAO","PNA","PDO"]:
+            page.locator("#idx-"+key).check()
+        page.locator("#calc").click()
+        page.wait_for_selector("#useCoverage")
+        assert "/api/analogs" not in calls
+        assert page.locator("#lag").input_value()=="0"
+        page.locator("#useCoverage").click()
+        page.wait_for_function("document.querySelector('#coverageResult').innerText.includes('اكتملت')")
+        assert page.locator("#lag").input_value()==page.locator("#monthLag").input_value()=="1"
+        assert page.locator("#issue").input_value()=="2026-12-20"
+        page.locator("#calc").click()
+        page.wait_for_selector("#rankResult tbody tr")
+        assert calls.count("/api/analogs")==1
+        page.locator('[data-tab="data"]').click()
+        page.locator("#inventory").click()
+        page.wait_for_selector("#dataResult tbody tr")
+        assert page.locator("#dataResult tbody tr").count()==37
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        browser.close()

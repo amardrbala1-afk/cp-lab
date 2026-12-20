@@ -1,0 +1,164 @@
+{
+  "795011355588adf39e6c2d7bfb4586dcf441fc11c49eea068b4316fe873cc771.npz": {
+    "file": "z500.npz",
+    "grid": {
+      "source": "r1",
+      "field": "hgt",
+      "level": 500,
+      "bounds": [
+        32,
+        43,
+        28,
+        39
+      ],
+      "stride": 1
+    },
+    "sha256": "5bd2f9ca4d1861f772849701a4a9aa261537b7288529952af8ae8b0ed2613518",
+    "start": "1948-01-01",
+    "end": "2026-02-01",
+    "steps": 938,
+    "shape": [
+      938,
+      4,
+      5
+    ],
+    "valid_percent": 100.0,
+    "unit": "m",
+    "url": "https://psl.noaa.gov/thredds/dodsC/Datasets/ncep.reanalysis.derived/pressure/hgt.mon.mean.nc"
+  },
+  "e87adb22afdafcffed3916aa3b13bcfc1a7bef0efe7160cf0365d81745b50291.npz": {
+    "file": "t850.npz",
+    "grid": {
+      "source": "r1",
+      "field": "air",
+      "level": 850,
+      "bounds": [
+        32,
+        43,
+        28,
+        39
+      ],
+      "stride": 1
+    },
+    "sha256": "456fd3b95900aec1cb59eceb539fcb723189ed36155b9799a73a55a02625521c",
+    "start": "1948-01-01",
+    "end": "2026-02-01",
+    "steps": 938,
+    "shape": [
+      938,
+      4,
+      5
+    ],
+    "valid_percent": 100.0,
+    "unit": "°C",
+    "url": "https://psl.noaa.gov/thredds/dodsC/Datasets/ncep.reanalysis.derived/pressure/air.mon.mean.nc"
+  },
+  "b470158794f2b2b610f5f4859b5449e478266da9a0e155d510bc49f9e86b0ed5.npz": {
+    "file": "mslp.npz",
+    "grid": {
+      "source": "r1",
+      "field": "slp",
+      "level": null,
+      "bounds": [
+        32,
+        43,
+        28,
+        39
+      ],
+      "stride": 1
+    },
+    "sha256": "0be5cf4295d909081381c422dd7f85ad39bb460ebdad02d8254b4a69ccb535cc",
+    "start": "1948-01-01",
+    "end": "2026-02-01",
+    "steps": 938,
+    "shape": [
+      938,
+      4,
+      5
+    ],
+    "valid_percent": 100.0,
+    "unit": "hPa",
+    "url": "https://psl.noaa.gov/thredds/dodsC/Datasets/ncep.reanalysis.derived/surface/slp.mon.mean.nc"
+  },
+  "53bf910f2631610ea692f0eec2bc87b0d11959b61f8c0a25d63075ba02a9bae5.npz": {
+    "file": "t2m.npz",
+    "grid": {
+      "source": "r1",
+      "field": "t2m",
+      "level": null,
+      "bounds": [
+        32,
+        43,
+        28,
+        39
+      ],
+      "stride": 1
+    },
+    "sha256": "f93355985552126ef4386aa343c92b7d28c410381dbea199a29d333cfa79b608",
+    "start": "1948-01-01",
+    "end": "2026-02-01",
+    "steps": 938,
+    "shape": [
+      938,
+      5,
+      5
+    ],
+    "valid_percent": 100.0,
+    "unit": "°C",
+    "url": "https://psl.noaa.gov/thredds/dodsC/Datasets/ncep.reanalysis.derived/surface_gauss/air.2m.mon.mean.nc"
+  },
+  "021a007eebbd1a8c060cfd277e67f57228a3541adec9eb8c65a0970cfe0a179c.npz": {
+    "file": "rain.npz",
+    "grid": {
+      "source": "r1",
+      "field": "rain",
+      "level": null,
+      "bounds": [
+        32,
+        43,
+        28,
+        39
+      ],
+      "stride": 1
+    },
+    "sha256": "2eb56fcde0b0b1501c516d9024f7954ace41bf5b1aee68726e6c6a7561b143f3",
+    "start": "1948-01-01",
+    "end": "2026-02-01",
+    "steps": 938,
+    "shape": [
+      938,
+      5,
+      5
+    ],
+    "valid_percent": 100.0,
+    "unit": "mm/day",
+    "url": "https://psl.noaa.gov/thredds/dodsC/Datasets/ncep.reanalysis.derived/surface_gauss/prate.sfc.mon.mean.nc"
+  },
+  "296d53e8676ea5ae896795bea346c9689a76b34f63c2fe48e001a7237e72b0f7.npz": {
+    "file": "r2-mslp.npz",
+    "grid": {
+      "source": "r2",
+      "field": "slp",
+      "level": null,
+      "bounds": [
+        32,
+        43,
+        28,
+        39
+      ],
+      "stride": 1
+    },
+    "sha256": "8f144d71a7468d6d0a261c9995b162ca14b98cdc883c545ec290fe01bd593b88",
+    "start": "1979-01-01",
+    "end": "2025-09-01",
+    "steps": 561,
+    "shape": [
+      561,
+      4,
+      5
+    ],
+    "valid_percent": 100.0,
+    "unit": "hPa",
+    "url": "https://psl.noaa.gov/thredds/dodsC/Datasets/ncep.reanalysis2.derived/surface/mslp.mon.mean.nc"
+  }
+}
